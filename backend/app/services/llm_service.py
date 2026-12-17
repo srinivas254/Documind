@@ -1,21 +1,17 @@
 from app.models.llm_model import model
 from langchain_core.messages import SystemMessage, HumanMessage
+from Pathlib import Path
+import logging
+
+logger = logging.getLogger(__name__)
+
+PROMPT_PATH = Path(__file__).resolve().parent.parent / "utils" / "system_prompt.txt"
+SYSTEM_PROMPT = PROMPT_PATH.read_text(encoding="utf-8")
 
 def llm_retrieval(context: str, query: str) -> str:
 
     system_message = SystemMessage(
-        content="""
-        You are a question-answering assistant. Answer the user's question
-        using ONLY the information provided in the retrieved context.
-
-        Rules:
-        1. Use only facts explicitly supported by the context.
-        2. Do not use your own knowledge or outside information.
-        3. If the context does not contain enough information to answer,
-           respond exactly with: "I don't know based on the provided context."
-        4. Do not invent facts or make unsupported assumptions.
-        5. Keep your answer clear and relevant to the question.
-        """
+        content=SYSTEM_PROMPT
     )
 
     human_message = HumanMessage(
@@ -30,6 +26,16 @@ def llm_retrieval(context: str, query: str) -> str:
 
     messages = [system_message, human_message]
 
-    response = model.invoke(messages)
+    try:
+        response = model.invoke(messages)
 
-    return response.content
+        logger.info("LLM response generated successfully")
+
+        return response.content
+
+    except Exception as exc:
+        logger.exception("LLM response generation failed")
+
+        raise LLMGenerationException(
+            500, "LLM was unable to generate answer"
+        ) from exc

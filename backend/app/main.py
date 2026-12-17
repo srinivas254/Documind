@@ -2,11 +2,27 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers.primary import router as primary_router
 from app.exceptions.myExceptions import (
-    InvalidUploadException
+    InvalidUploadException,
+    DocumentSplittingException,
+    DocumentEmbeddingsException,
+    DocumentProcessingException,
+    VectorProcessingException,
+    DenseRetrievalException,
+    SparseRetrievalException,
+    LLMGenerationException
 )
 from app.exceptions.exception_handlers import (
-    invalid_upload_exception_handler
+    invalid_upload_exception_handler,
+    document_splitting_exception_handler,
+    document_embedding_exception_handler,
+    document_processing_exception_handler,
+    vector_processing_exception_handler,
+    dense_retrieval_exception_handler,
+    sparse_retrieval_exception_handler,
+    llm_generation_exception_handler
 )
+
+import app.utils.logging_config
 
 app = FastAPI()
 
@@ -29,6 +45,37 @@ app.add_exception_handler(
     invalid_upload_exception_handler
     )
 
+app.add_exception_handler(
+    DocumentSplittingException,
+    document_splitting_exception_handler
+)
 
+app.add_exception_handler(
+    DocumentEmbeddingsException,
+    document_embedding_exception_handler
+)
 
+app.add_exception_handler(
+    DocumentProcessingException,
+    document_processing_exception_handler
+)
 
+app.add_exception_handler(
+    VectorProcessingException,
+    vector_processing_exception_handler
+)
+
+app.add_exception_handler(
+    DenseRetrievalException,
+    dense_retrieval_exception_handler
+)
+
+app.add_exception_handler(
+    SparseRetrievalException,
+    sparse_retrieval_exception_handler
+)
+
+app.add_exception_handler(
+    LLMGenerationException,
+    llm_generation_exception_handler
+)

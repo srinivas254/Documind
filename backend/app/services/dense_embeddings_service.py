@@ -1,6 +1,10 @@
 from langchain_core.documents import Document
 from langchain_ollama import OllamaEmbeddings
 
+import logging
+
+logger = logging.getLogger(__name__)
+
 
 embeddings_model = OllamaEmbeddings(
     model="nomic-embed-text"
@@ -10,6 +14,25 @@ embeddings_model = OllamaEmbeddings(
 def dense_embed_documents(chunks: list[Document]) -> list[list[float]]:
     texts = [chunk.page_content for chunk in chunks]
 
-    vectors = embeddings_model.embed_documents(texts)
+    logger.info(
+        "Starting dense embedding generation | Documents: %d",
+        len(texts)
+    )
 
-    return vectors
+    try:
+        vectors = embeddings_model.embed_documents(texts)
+
+        logger.info(
+            "Dense embedding generation completed successfully | Embeddings: %d | Dimensions: %d",
+            len(vectors),
+            len(vectors[0]) if vectors else 0
+        )
+
+        return vectors
+    
+    except Exception as exc:
+        logger.exception("Failed to generate dense document embeddings")
+
+        raise DocumentEmbeddingException(
+            500, "Failed to generate dense document embeddings"
+        ) from exc

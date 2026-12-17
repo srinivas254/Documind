@@ -7,4 +7,5 @@ class UploadDocumentRequest:
 
 class UserQueryRequest(BaseModel):
     query: str
-    source: str 
+    source: str | None = None
+    file_type: str | None = None

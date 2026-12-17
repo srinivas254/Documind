@@ -1,4 +1,7 @@
 from app.models.qdrant_model import TOP_K
+import logging
+
+logger = logging.getLogger(__name__)
 
 def reciprocal_rank_fusion(dense_results: list, sparse_results: list) -> list[str]:
     combined_results = []
@@ -42,8 +45,15 @@ def reciprocal_rank_fusion(dense_results: list, sparse_results: list) -> list[st
     # rrf score from it and we use this score as a key to sort this list in descending
     ranked_results = sorted(
         fused_results.values(),
-        key=lambda item: item["rrf_score"],
+        key=lambda result: result["rrf_score"],
         reverse=True,
+    )
+
+    logger.info(
+        "RRF completed successfully. Combined %d dense and %d sparse results into %d unique points",
+        len(dense_results),
+        len(sparse_results),
+        len(ranked_results),
     )
 
     #return top k ranked dict_values
@@ -53,5 +63,10 @@ def reciprocal_rank_fusion(dense_results: list, sparse_results: list) -> list[st
     item["point"].payload["text"]
     for item in top_k_points
     ]
+
+    logger.info(
+        "RRF returned %d content chunks",
+        len(content_chunks),
+    )
 
     return content_chunks

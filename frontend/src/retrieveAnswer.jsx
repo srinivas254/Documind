@@ -38,7 +38,8 @@ export function RetrieveAnswer({ source }) {
         },
         body: JSON.stringify({
           query: query.trim(),
-          source: sourceName.trim() || null,
+          source: sourceName.trim() || source || null,
+          file_type: fileType || (source ? source.split(".").pop().toLowerCase() : null),
         }),
       });
 
