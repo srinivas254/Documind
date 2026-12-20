@@ -12,6 +12,8 @@ client = QdrantClient(
     check_compatibility=False
 )
 
+my_database_url = os.getenv("DATABASE_URL")
+
 COLLECTION_NAME = "documents_rag"
 
 DENSE_VECTOR_NAME = "documents_dense_vector"

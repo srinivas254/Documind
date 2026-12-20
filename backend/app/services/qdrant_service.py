@@ -16,7 +16,7 @@ def store_points(
     chunks: list[Document], 
     dense_vectors: list[list[float]],
     sparse_vectors: list[SparseEmbedding]
-    ) -> str: 
+    ) -> tuple[str, int]: 
 
     if not (
         len(chunks) == len(dense_vectors) == len(sparse_vectors)
@@ -87,4 +87,4 @@ def store_points(
         ) from exc
 
 
-    return f"Inserted {len(points)} points successfully"
+    return f"Inserted {len(points)} points successfully", len(points)

@@ -1,6 +1,7 @@
 from app.models.llm_model import model
 from langchain_core.messages import SystemMessage, HumanMessage
-from Pathlib import Path
+from app.exceptions.myExceptions import LLMGenerationException
+from pathlib import Path
 import logging
 
 logger = logging.getLogger(__name__)

@@ -9,6 +9,7 @@ from app.exceptions.myExceptions import (
     VectorProcessingException,
     DenseRetrievalException,
     SparseRetrievalException,
+    MetadataStorageException,
     LLMGenerationException
 )
 from app.exceptions.exception_handlers import (
@@ -19,10 +20,16 @@ from app.exceptions.exception_handlers import (
     vector_processing_exception_handler,
     dense_retrieval_exception_handler,
     sparse_retrieval_exception_handler,
+    metadata_storage_exception_handler,
     llm_generation_exception_handler
 )
 
 import app.utils.logging_config
+
+from app.database.config import Base, engine
+from app.database.models import Document
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
@@ -78,4 +85,9 @@ app.add_exception_handler(
 app.add_exception_handler(
     LLMGenerationException,
     llm_generation_exception_handler
+)
+
+app.add_exception_handler(
+    MetadataStorageException,
+    metadata_storage_exception_handler
 )

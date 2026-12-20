@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt", ".csv", ".md"}
 
 
-async def process_document(file: UploadFile) -> list[dict]:
+async def process_document(file: UploadFile) -> tuple[list[dict], dict]:
     #validate filename and extension
     if not file.filename:
         logger.warning("Document upload rejected: filename is missing")
@@ -155,7 +155,13 @@ async def process_document(file: UploadFile) -> list[dict]:
             len(result)
         )
 
-        return result
+        metadata = {
+            "filename":file.filename,
+            "file_type":extension.lstrip("."),
+            "file_size":total_size,
+        }
+
+        return result, metadata
 
     finally:
         # Delete the temporary file

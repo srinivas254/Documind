@@ -1,6 +1,7 @@
 from app.models.qdrant_model import client,COLLECTION_NAME
 from fastembed import SparseTextEmbedding, SparseEmbedding
 from langchain_core.documents import Document
+from app.exceptions.myExceptions import DocumentEmbeddingsException
 
 import logging 
 
@@ -31,6 +32,6 @@ def sparse_embed_documents(chunks: list[Document]) -> list[SparseEmbedding]:
     except Exception as exc:
         logger.exception("Failed to generate sparse document embeddings")
 
-        raise DocumentEmbeddingException(
+        raise DocumentEmbeddingsException(
             500, "Failed to generate sparse document embeddings"
         ) from exc

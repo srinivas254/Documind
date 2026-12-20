@@ -1,4 +1,5 @@
 from qdrant_client import models
+from app.exceptions.myExceptions import DenseRetrievalException
 from app.models.qdrant_model import client, COLLECTION_NAME, DENSE_VECTOR_NAME, TOP_K
 import logging
 

@@ -9,7 +9,8 @@ from app.exceptions.myExceptions import (
     VectorProcessingException,
     DenseRetrievalException,
     SparseRetrievalException,
-    LLMGenerationException
+    LLMGenerationException,
+    MetadataStorageException
 )
 
 async def invalid_upload_exception_handler(
@@ -81,6 +82,17 @@ async def dense_retrieval_exception_handler(
 async def sparse_retrieval_exception_handler(
     request: Request,
     exc: SparseRetrievalException
+):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "detail": exc.message
+        }
+    )
+
+async def metadata_storage_exception_handler(
+    request: Request,
+    exc: MetadataStorageException
 ):
     return JSONResponse(
         status_code=exc.status_code,

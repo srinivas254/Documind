@@ -1,5 +1,6 @@
 from langchain_core.documents import Document
 from langchain_ollama import OllamaEmbeddings
+from app.exceptions.myExceptions import DocumentEmbeddingsException
 
 import logging
 
@@ -33,6 +34,6 @@ def dense_embed_documents(chunks: list[Document]) -> list[list[float]]:
     except Exception as exc:
         logger.exception("Failed to generate dense document embeddings")
 
-        raise DocumentEmbeddingException(
+        raise DocumentEmbeddingsException(
             500, "Failed to generate dense document embeddings"
         ) from exc
