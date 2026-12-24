@@ -10,7 +10,9 @@ from app.exceptions.myExceptions import (
     DenseRetrievalException,
     SparseRetrievalException,
     LLMGenerationException,
-    MetadataStorageException
+    MetadataStorageException,
+    QdrantDeletionException,
+    MetadataDeletionException
 )
 
 async def invalid_upload_exception_handler(
@@ -104,6 +106,28 @@ async def metadata_storage_exception_handler(
 async def llm_generation_exception_handler(
     request: Request,
     exc: LLMGenerationException
+):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "detail": exc.message
+        }
+    )
+
+async def qdrant_deletion_exception_handler(
+    request: Request,
+    exc: QdrantDeletionException
+):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "detail": exc.message
+        }
+    )
+
+async def metadata_deletion_exception_handler(
+    request: Request,
+    exc: MetadataDeletionException
 ):
     return JSONResponse(
         status_code=exc.status_code,

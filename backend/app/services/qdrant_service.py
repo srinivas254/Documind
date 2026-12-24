@@ -12,7 +12,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-def store_points(
+async def store_points(
     chunks: list[Document], 
     dense_vectors: list[list[float]],
     sparse_vectors: list[SparseEmbedding]
@@ -51,6 +51,17 @@ def store_points(
 
             points.append(point)
 
+        if len(points) != len(chunks):
+            logger.warning(
+                "Point construction count mismatch | Expected: %d | Generated: %d",
+                len(chunks),
+                len(points)
+            )
+
+            raise VectorStorageException(
+                500, "Point construction count mismatch"
+            )
+
         logger.info(
             "Qdrant point construction completed successfully | Points: %d",
             len(points)
@@ -69,7 +80,7 @@ def store_points(
     )
 
     try:
-        client.upsert(
+        await client.upsert(
             collection_name=COLLECTION_NAME,
             points=points,
             timeout=120,

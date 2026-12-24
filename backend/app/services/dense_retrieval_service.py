@@ -5,39 +5,29 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-def retrieve_dense_chunks(
+async def retrieve_dense_chunks(
     dense_vector: list[float],
-    source: str | None = None,
-    file_type: str | None = None,
+    document_id: str | None = None
 ) -> list:
 
-    must_conditions = []
+    query_filter = None
 
-    if source:
-        must_conditions.append(
-            models.FieldCondition(
-                key="metadata.source",
-                match=models.MatchValue(value=source),
-            )
-        )
-    
-    if file_type:
-        must_conditions.append(
-            models.FieldCondition(
-                key="metadata.filetype",
-                match=models.MatchValue(value=file_type),
-            )
+    if document_id:
+        query_filter = models.Filter(
+            must=[
+                models.FieldCondition(
+                    key="metadata.document_id",
+                    match=models.MatchValue(value=document_id),
+                )
+            ]
         )
 
     try:
-        results = client.query_points(
+        results = await client.query_points(
             collection_name=COLLECTION_NAME,
             query=dense_vector,
             using=DENSE_VECTOR_NAME,
-            query_filter=(
-                models.Filter(must=must_conditions)
-                if must_conditions else None
-                ),
+            query_filter=query_filter,
             limit=TOP_K,
             with_payload=True,
         )

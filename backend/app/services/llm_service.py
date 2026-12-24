@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 PROMPT_PATH = Path(__file__).resolve().parent.parent / "utils" / "system_prompt.txt"
 SYSTEM_PROMPT = PROMPT_PATH.read_text(encoding="utf-8")
 
-def llm_retrieval(context: str, query: str) -> str:
+async def llm_retrieval(context: str, query: str) -> str:
 
     system_message = SystemMessage(
         content=SYSTEM_PROMPT
@@ -28,7 +28,7 @@ def llm_retrieval(context: str, query: str) -> str:
     messages = [system_message, human_message]
 
     try:
-        response = model.invoke(messages)
+        response = await model.ainvoke(messages)
 
         logger.info("LLM response generated successfully")
 

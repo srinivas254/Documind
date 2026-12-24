@@ -12,7 +12,7 @@ embeddings_model = OllamaEmbeddings(
 )
 
 
-def dense_embed_documents(chunks: list[Document]) -> list[list[float]]:
+async def dense_embed_documents(chunks: list[Document]) -> list[list[float]]:
     texts = [chunk.page_content for chunk in chunks]
 
     logger.info(
@@ -21,7 +21,7 @@ def dense_embed_documents(chunks: list[Document]) -> list[list[float]]:
     )
 
     try:
-        vectors = embeddings_model.embed_documents(texts)
+        vectors = await embeddings_model.aembed_documents(texts)
 
         logger.info(
             "Dense embedding generation completed successfully | Embeddings: %d | Dimensions: %d",

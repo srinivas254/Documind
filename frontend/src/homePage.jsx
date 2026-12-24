@@ -1,17 +1,21 @@
 import { Brain } from "lucide-react";
 import { UploadDocument } from "./uploadDocuments";
 import { RetrieveAnswer } from "./retrieveAnswer";
+import { DeleteDocument } from "./DeleteDocument";
 import { useState } from "react";
 
 export function HomePage() {
-    const [selectedSource, setSelectedSource] = useState("");
+  const [selectedDocumentId, setSelectedDocumentId] = useState("");
 
   return (
     <div className="min-h-screen bg-[#FFFDF5] overflow-x-hidden">
       {/* Navbar */}
       <nav className="bg-white border-b border-yellow-100 px-4 sm:px-6 lg:px-8 py-3 sm:py-4 lg:py-5">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div
+            onClick={() => window.location.reload()}
+            className="flex items-center gap-2 sm:gap-3 shrink-0 cursor-pointer"
+          >
             <div className="bg-yellow-400 p-2 sm:p-2.5 rounded-xl">
               <Brain size={22} className="text-gray-900 sm:w-6 sm:h-6" />
             </div>
@@ -49,17 +53,20 @@ export function HomePage() {
         </section>
 
         {/* Application Components */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 items-start pb-12 sm:pb-16">
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 items-stretch pb-12 sm:pb-16">
           <div className="w-full min-w-0">
-           <UploadDocument
-        onUploadSuccess={setSelectedSource}
-      />
+            <UploadDocument onUploadSuccess={setSelectedDocumentId} />
           </div>
 
           <div className="w-full min-w-0">
             <RetrieveAnswer
-        source={selectedSource}
-      />
+              key={selectedDocumentId}
+              sourceId={selectedDocumentId}
+            />
+          </div>
+
+          <div className="w-full min-w-0 lg:col-span-2 lg:max-w-2xl lg:mx-auto">
+            <DeleteDocument />
           </div>
         </section>
 

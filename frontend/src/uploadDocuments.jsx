@@ -40,9 +40,30 @@ export function UploadDocument({ onUploadSuccess }) {
       if (!response.ok) {
         throw new Error(data.detail || "Upload failed");
       }
-      
-      onUploadSuccess(file.name);
-      setMessage(data.message);
+
+      onUploadSuccess(data.id);
+
+      const { message, ...receipt } = data;
+
+      // Generate JSON Blob
+      const jsonBlob = new Blob([JSON.stringify(receipt, null, 2)], {
+        type: "application/json",
+      });
+
+      // Trigger automatic download
+      const downloadUrl = URL.createObjectURL(jsonBlob);
+      const link = document.createElement("a");
+
+      link.href = downloadUrl;
+      link.download = `document_${data.id}.json`;
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      URL.revokeObjectURL(downloadUrl);
+
+      setMessage(message);
       setFile(null);
     } catch (err) {
       setError(err.message || "Something went wrong");

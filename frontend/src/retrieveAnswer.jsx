@@ -13,10 +13,9 @@ import {
 
 const API_URL = import.meta.env.VITE_API_URL;
 
-export function RetrieveAnswer({ source }) {
+export function RetrieveAnswer({ sourceId }) {
   const [query, setQuery] = useState("");
-  const [sourceName, setSourceName] = useState("");
-  const [fileType, setFileType] = useState("");
+  const [documentId, setdocumentId] = useState(sourceId || "");
   const [answer, setAnswer] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -38,8 +37,7 @@ export function RetrieveAnswer({ source }) {
         },
         body: JSON.stringify({
           query: query.trim(),
-          source: sourceName.trim() || source || null,
-          file_type: fileType || (source ? source.split(".").pop().toLowerCase() : null),
+          document_id: documentId.trim() || null,
         }),
       });
 
@@ -80,43 +78,25 @@ export function RetrieveAnswer({ source }) {
         <div className="mb-5 p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
           <div className="flex items-center gap-2 mb-4">
             <FileText size={18} className="text-yellow-700" />
-            <h3 className="text-sm font-bold text-gray-800">Source Filters</h3>
+            <h3 className="text-sm font-bold text-gray-800">Source Filter</h3>
           </div>
 
           {/* Document Type */}
           <label className="block text-xs sm:text-sm font-semibold text-gray-700 mb-2">
-            Document Type
-          </label>
-
-          <select
-            value={fileType || (source ? source.split(".").pop().toLowerCase() : "")}
-            onChange={(e) => setFileType(e.target.value)}
-            className="w-full p-3 text-sm rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          >
-            <option value="">All document types</option>
-            <option value="pdf">PDF</option>
-            <option value="docx">DOCX</option>
-            <option value="txt">TXT</option>
-            <option value="md">Markdown (MD)</option>
-            <option value="csv">CSV</option>
-          </select>
-
-          {/* Source Filename */}
-          <label className="block text-xs sm:text-sm font-semibold text-gray-700 mt-4 mb-2">
-            Source Filename
+            Document Id
           </label>
 
           <input
-            type="text"
-            value={sourceName || source || ""}
-            onChange={(e) => setSourceName(e.target.value)}
-            placeholder="e.g. report.pdf"
+          type="text"
+            value={documentId}
+            onChange={(e) => setdocumentId(e.target.value)}
+            placeholder="Enter document ID or leave empty"
             className="w-full p-3 text-sm rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
-          />
+          >
+          </input>
 
           <p className="text-xs text-gray-500 mt-2">
-            Leave the filename empty to search all documents matching the
-            selected type.
+            Leave empty to search across all uploaded documents.
           </p>
         </div>
 

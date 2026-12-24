@@ -1,6 +1,7 @@
 from fastapi import UploadFile
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+import uuid
 from langchain_community.document_loaders import (
     PyPDFLoader,
     Docx2txtLoader,
@@ -25,6 +26,8 @@ async def process_document(file: UploadFile) -> tuple[list[dict], dict]:
         raise InvalidUploadException(400, "Filename is required")
 
     extension = Path(file.filename).suffix.lower()
+
+    document_id = str(uuid.uuid4())
 
     if extension not in SUPPORTED_EXTENSIONS:
         logger.warning(
@@ -141,6 +144,7 @@ async def process_document(file: UploadFile) -> tuple[list[dict], dict]:
                 "page_content": doc.page_content,
                 "metadata": {
                     **doc.metadata,
+                    "document_id":document_id,
                     "source": file.filename,
                     "filetype": file.filename.split(".")[-1].lower(),
                 },
@@ -156,6 +160,7 @@ async def process_document(file: UploadFile) -> tuple[list[dict], dict]:
         )
 
         metadata = {
+            "document_id":document_id,
             "filename":file.filename,
             "file_type":extension.lstrip("."),
             "file_size":total_size,

@@ -10,7 +10,9 @@ from app.exceptions.myExceptions import (
     DenseRetrievalException,
     SparseRetrievalException,
     MetadataStorageException,
-    LLMGenerationException
+    LLMGenerationException,
+    QdrantDeletionException,
+    MetadataDeletionException
 )
 from app.exceptions.exception_handlers import (
     invalid_upload_exception_handler,
@@ -21,17 +23,25 @@ from app.exceptions.exception_handlers import (
     dense_retrieval_exception_handler,
     sparse_retrieval_exception_handler,
     metadata_storage_exception_handler,
-    llm_generation_exception_handler
+    llm_generation_exception_handler,
+    qdrant_deletion_exception_handler,
+    metadata_deletion_exception_handler
 )
 
 import app.utils.logging_config
 
 from app.database.config import Base, engine
 from app.database.models import Document
+from contextlib import asynccontextmanager
 
-Base.metadata.create_all(bind=engine)
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
 
-app = FastAPI()
+    yield
+
+app = FastAPI(lifespan=lifespan)
 
 origins = [
     "http://localhost:5173",
@@ -90,4 +100,14 @@ app.add_exception_handler(
 app.add_exception_handler(
     MetadataStorageException,
     metadata_storage_exception_handler
+)
+
+app.add_exception_handler(
+    QdrantDeletionException,
+    qdrant_deletion_exception_handler
+)
+
+app.add_exception_handler(
+    MetadataDeletionException,
+    metadata_deletion_exception_handler
 )
