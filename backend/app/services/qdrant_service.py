@@ -58,7 +58,7 @@ async def store_points(
                 len(points)
             )
 
-            raise VectorStorageException(
+            raise VectorProcessingException(
                 500, "Point construction count mismatch"
             )
 
@@ -70,7 +70,7 @@ async def store_points(
     except Exception as exc:
         logger.exception("Failed to construct Qdrant points")
 
-        raise VectorStorageException(
+        raise VectorProcessingException(
             500, "Failed to construct vector storage points"
         ) from exc
 
@@ -93,7 +93,7 @@ async def store_points(
     except Exception as exc:
         logger.exception("Failed to save documents to Qdrant")
 
-        raise VectorStorageException(
+        raise VectorProcessingException(
             500, "Failed to save documents to vector database"
         ) from exc
 

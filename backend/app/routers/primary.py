@@ -75,8 +75,7 @@ async def retrieve_answer(request: UserQueryRequest):
     )
     sparse_results = await retrieve_sparse_chunks(
         sparse_vector=sparse_vectors[0],
-        source=request.source,
-        file_type=request.file_type,
+        document_id=request.document_id,
     )
     content = reciprocal_rank_fusion(dense_results, sparse_results)
     context = "\n\n".join(content)

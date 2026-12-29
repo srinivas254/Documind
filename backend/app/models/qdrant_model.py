@@ -13,6 +13,7 @@ client = AsyncQdrantClient(
 )
 
 my_database_url = os.getenv("DATABASE_URL")
+my_test_db_url = os.getenv("TEST_DATABASE_URL")
 
 COLLECTION_NAME = "documents_rag"
 
@@ -20,3 +21,5 @@ DENSE_VECTOR_NAME = "documents_dense_vector"
 SPARSE_VECTOR_NAME = "documents_sparse_vector"
 
 TOP_K = 3
+
+TEST_COLLECTION_NAME = "documind_test"
