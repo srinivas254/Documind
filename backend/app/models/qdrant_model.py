@@ -14,6 +14,7 @@ client = AsyncQdrantClient(
 
 my_database_url = os.getenv("DATABASE_URL")
 my_test_db_url = os.getenv("TEST_DATABASE_URL")
+ollama_base_url = os.getenv("OLLAMA_BASE_URL")
 
 COLLECTION_NAME = "documents_rag"
 

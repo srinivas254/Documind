@@ -1,6 +1,7 @@
 from langchain_core.documents import Document
 from langchain_ollama import OllamaEmbeddings
 from app.exceptions.myExceptions import DocumentEmbeddingsException
+from app.models.qdrant_model import ollama_base_url
 
 import logging
 
@@ -8,7 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 embeddings_model = OllamaEmbeddings(
-    model="nomic-embed-text"
+    model="nomic-embed-text",
+    base_url=ollama_base_url
 )
 
 
